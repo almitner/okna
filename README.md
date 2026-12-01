@@ -4,7 +4,23 @@
 
 Okna is a lightweight, open-source window manager for Apple silicon Macs running macOS 13 or later. Snap a window to a half, third, or corner of your screen. Send it from your Mac’s built-in display to an external monitor with a single shortcut. It’s so convenient!
 
+## Installation
+
 Open the DMG, drag **Okna.app** to **Applications**, and open it. When prompted, grant Accessibility access so Okna can move and resize windows.
+
+<details>
+<summary>If Okna asks for access again after an update</summary>
+
+Choose **Allow Window Management…** from the Okna menu. In the list that opens, select the old `Okna.app` entry and click **−**. Then click **+**, choose `Okna.app` from **Applications**, and turn on its switch.
+
+</details>
+
+<details>
+<summary>Build from source</summary>
+
+Install a version of Xcode that supports Icon Composer, open Xcode, and complete the initial setup. In Terminal, run `./Source/build.sh` from the project root. The script creates `Okna.app` in that folder.
+
+</details>
 
 ---
 
