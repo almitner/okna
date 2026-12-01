@@ -15,9 +15,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        let image = NSImage(systemSymbolName: "macwindow.on.rectangle", accessibilityDescription: "Окна")
+        let image = NSImage(systemSymbolName: "macwindow.on.rectangle", accessibilityDescription: localized("Okna", "Окна"))
         if let image { status.button?.image = image } else { status.button?.title = "▣" }
-        status.button?.toolTip = "Окна"
+        status.button?.toolTip = localized("Okna", "Окна")
         menu.autoenablesItems = false
         status.button?.target = self
         status.button?.action = #selector(openMenu(_:))
@@ -73,7 +73,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func perform(_ cmd: Command, on window: Window?) {
         guard syncAccess() else {
-            lastMessage = "macOS не предоставила доступ к управлению окнами."
+            lastMessage = localized("Allow Accessibility access to manage windows.", "macOS не предоставила доступ к управлению окнами.")
             log.notice("Command blocked by Accessibility")
             return
         }
@@ -85,7 +85,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         log.info("Command \(cmd.rawValue) result: \(self.lastMessage ?? "OK", privacy: .public)")
-        status.button?.toolTip = lastMessage ?? "Окна"
+        status.button?.toolTip = lastMessage ?? localized("Okna", "Окна")
         if lastMessage != nil { NSSound.beep() }
     }
 
@@ -121,11 +121,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func populateMenu(trusted: Bool, menuWindow: Window?, menuAppName: String?) {
         menu.removeAllItems()
-        if !trusted { item("Разрешить управление окнами…", #selector(showAccess)); menu.addItem(.separator()) }
-        if let lastMessage { item("Последняя команда: " + lastMessage); menu.addItem(.separator()) }
+        if !trusted { item(localized("Allow Window Management…", "Разрешить управление окнами…"), #selector(showAccess)); menu.addItem(.separator()) }
+        if let lastMessage { item(String(format: localized("Last command: %@", "Последняя команда: %@"), lastMessage)); menu.addItem(.separator()) }
         if !hotKeys.unavailable.isEmpty {
-            item("Недоступные сочетания: " + hotKeys.unavailable.map(\.label).joined(separator: ", "))
-            item("Проверить сочетания снова", #selector(retry))
+            item(String(format: localized("Unavailable shortcuts: %@", "Недоступные сочетания: %@"), hotKeys.unavailable.map(\.label).joined(separator: ", ")))
+            item(localized("Check Shortcuts Again", "Проверить сочетания снова"), #selector(retry))
             menu.addItem(.separator())
         }
         if trusted {
@@ -133,9 +133,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 if let title = menuWindow.title, !title.isEmpty {
                     item(name + " — " + String(title.prefix(80)))
                 } else {
-                    item("Окно приложения «" + name + "»")
+                    item(String(format: localized("Window from %@", "Окно приложения «%@»"), name))
                 }
-            } else { item("Выберите окно и откройте меню снова.") }
+            } else { item(localized("Select a window and reopen the menu.", "Выберите окно и откройте меню снова.")) }
         }
         for s in shortcuts {
             if [.left,.upperLeft,.center,.nextThird,.undo].contains(s.command) { menu.addItem(.separator()) }
@@ -144,7 +144,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             row.isEnabled = trusted && menuWindow != nil
         }
         menu.addItem(.separator())
-        item("Завершить «Окна»", #selector(quit))
+        item(localized("Quit Okna", "Завершить «Окна»"), #selector(quit))
     }
 }
 

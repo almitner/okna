@@ -119,3 +119,8 @@ for size in [CGSize(width: CGFloat.infinity, height: 200),
     } != nil && history.isEmpty)
 }
 print("Проверки переноса, отмены, повтора, обработки ошибок и доступности заголовка прошли.")
+
+precondition(MenuLanguage(preferredLanguages: ["ru-RU", "en"]) == .russian)
+precondition(MenuLanguage(preferredLanguages: ["de-DE", "ru"]) == .english)
+precondition(MenuLanguage(preferredLanguages: ["en-US"]) == .english)
+precondition(MenuLanguage(preferredLanguages: []) == .english)

@@ -33,9 +33,10 @@ xcrun actool Resources/Okna.icon --compile "$stage/icons" --platform macosx \
     --output-partial-info-plist "$stage/icon-info.plist"
 cp "$stage/icons/Assets.car" "$appdir/Contents/Resources/Assets.car"
 cp Resources/Okna.icns "$appdir/Contents/Resources/Okna.icns"
+cp -R Resources/en.lproj Resources/ru.lproj "$appdir/Contents/Resources/"
 cp Info.plist "$appdir/Contents/Info.plist"
 xcrun swiftc -swift-version 5 -O -whole-module-optimization -target arm64-apple-macos13.0 \
-  -module-cache-path "$stage/module-cache" Layout.swift HotKeys.swift WindowController.swift main.swift \
+  -module-cache-path "$stage/module-cache" Localization.swift Layout.swift HotKeys.swift WindowController.swift main.swift \
   -o "$appdir/Contents/MacOS/Okna"
 /usr/bin/codesign --force --sign - --options runtime "$appdir"
 /usr/bin/codesign --verify --strict "$appdir"

@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Окна";
+"CFBundleName" = "Окна";
+"NSAccessibilityUsageDescription" = "Для перемещения и изменения размера выбранного окна.";

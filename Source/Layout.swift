@@ -175,8 +175,8 @@ struct Moves {
 
     mutating func perform(_ command: Command, current: CGRect, displays: [Display],
                           apply: (CGRect) -> CGRect?) -> String? {
-        guard current.isValidWindowFrame else { return "Не удалось прочитать размеры окна." }
-        guard let display = Layout.display(for: current, in: displays) else { return "Нет доступных экранов." }
+        guard current.isValidWindowFrame else { return localized("Could not read the window size.", "Не удалось прочитать размеры окна.") }
+        guard let display = Layout.display(for: current, in: displays) else { return localized("No displays available.", "Нет доступных экранов.") }
         if let previous = unconfirmed {
             unconfirmed = nil
             if previous.command == .undo || previous.command == .redo {
@@ -195,35 +195,35 @@ struct Moves {
         if command == .undo || command == .redo {
             let saved = command == .undo ? past.last : future.last
             guard let target = saved?.restore(from: current, displays: displays) else {
-                return "История этого окна пуста."
+                return localized("No move history for this window.", "История этого окна пуста.")
             }
             let inverse = pending.flatMap { $0.command == command ? $0.before : nil } ?? before
             let actual = current.equalTo(target) ? current : apply(target)
             guard let actual, actual.near(target) else {
                 if actual == nil { unconfirmed = (command, inverse) }
                 if actual == nil || actual != current { pending = (command, inverse) }
-                return "Не удалось восстановить положение и размер окна. Можно повторить команду."
+                return localized("Could not restore the window position and size. Try the command again.", "Не удалось восстановить положение и размер окна. Можно повторить команду.")
             }
             finishRestore(command, inverse: inverse)
         } else {
             guard let target = Layout.target(command, window: current, displays: displays) else {
-                return "Для переноса подключите ещё один экран."
+                return localized("Connect another display to move the window.", "Для переноса подключите ещё один экран.")
             }
             if current.equalTo(target) { return nil }
             guard let actual = apply(target) else {
                 unconfirmed = (command, before)
-                return "Не удалось проверить результат команды. Если окно изменилось, его можно вернуть отменой."
+                return localized("Could not verify the result. If the window changed, use Undo Move to restore it.", "Не удалось проверить результат команды. Если окно изменилось, его можно вернуть отменой.")
             }
             guard !actual.equalTo(current) else {
-                return "Не удалось изменить положение или размер окна."
+                return localized("Could not move or resize the window.", "Не удалось изменить положение или размер окна.")
             }
             recordMove(from: before)
             if (command == .nextDisplay || command == .previousDisplay),
                Layout.display(for: actual, in: displays)?.frame != Layout.display(for: target, in: displays)?.frame {
-                return "Окно не попало на выбранный экран. Изменение можно отменить."
+                return localized("The window did not reach the selected display. You can undo this change.", "Окно не попало на выбранный экран. Изменение можно отменить.")
             }
             if !actual.near(target) {
-                return "Положение или размер окна изменились лишь частично. Изменение можно отменить."
+                return localized("The window only partially moved or resized. You can undo this change.", "Положение или размер окна изменились лишь частично. Изменение можно отменить.")
             }
         }
         return nil

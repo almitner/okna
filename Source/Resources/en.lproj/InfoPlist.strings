@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Okna";
+"CFBundleName" = "Okna";
+"NSAccessibilityUsageDescription" = "Okna uses Accessibility access to move and resize the selected window.";

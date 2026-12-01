@@ -136,10 +136,10 @@ final class WindowController {
     private var histories: [History] = []
 
     func perform(_ command: Command, on window: Window?) -> String? {
-        guard let win = window, let current = win.frame() else { return "Выберите обычное окно приложения." }
-        guard !win.fullscreen else { return "Сначала выйдите из полноэкранного режима." }
+        guard let win = window, let current = win.frame() else { return localized("Select a regular app window.", "Выберите обычное окно приложения.") }
+        guard !win.fullscreen else { return localized("Exit full screen first.", "Сначала выйдите из полноэкранного режима.") }
         let screens = NSScreen.screens
-        guard let primary = screens.first else { return "Нет доступных экранов." }
+        guard let primary = screens.first else { return localized("No displays available.", "Нет доступных экранов.") }
         func axFrame(_ rect: CGRect) -> CGRect {
             CGRect(x: rect.minX, y: primary.frame.maxY-rect.maxY, width: rect.width, height: rect.height)
         }

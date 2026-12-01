@@ -18,24 +18,24 @@ struct Shortcut {
 }
 
 let shortcuts: [Shortcut] = [
-    Shortcut(.nextDisplay,"Следующий экран",kVK_UpArrow,controlKey|optionKey|cmdKey,"⌃⌥⌘↑"),
-    Shortcut(.previousDisplay,"Предыдущий экран",kVK_DownArrow,controlKey|optionKey|cmdKey,"⌃⌥⌘↓"),
-    Shortcut(.left,"Левая половина",kVK_LeftArrow,optionKey|cmdKey,"⌥⌘←"),
-    Shortcut(.right,"Правая половина",kVK_RightArrow,optionKey|cmdKey,"⌥⌘→"),
-    Shortcut(.top,"Верхняя половина",kVK_UpArrow,optionKey|cmdKey,"⌥⌘↑"),
-    Shortcut(.bottom,"Нижняя половина",kVK_DownArrow,optionKey|cmdKey,"⌥⌘↓"),
-    Shortcut(.upperLeft,"Верхний левый угол",kVK_LeftArrow,controlKey|cmdKey,"⌃⌘←"),
-    Shortcut(.upperRight,"Верхний правый угол",kVK_RightArrow,controlKey|cmdKey,"⌃⌘→"),
-    Shortcut(.lowerLeft,"Нижний левый угол",kVK_LeftArrow,controlKey|shiftKey|cmdKey,"⌃⇧⌘←"),
-    Shortcut(.lowerRight,"Нижний правый угол",kVK_RightArrow,controlKey|shiftKey|cmdKey,"⌃⇧⌘→"),
-    Shortcut(.center,"По центру",kVK_ANSI_C,optionKey|cmdKey,"⌥⌘C"),
-    Shortcut(.fill,"На всю рабочую область",kVK_ANSI_F,optionKey|cmdKey,"⌥⌘F"),
-    Shortcut(.nextThird,"Следующая треть",kVK_RightArrow,controlKey|optionKey,"⌃⌥→"),
-    Shortcut(.previousThird,"Предыдущая треть",kVK_LeftArrow,controlKey|optionKey,"⌃⌥←"),
-    Shortcut(.larger,"Увеличить",kVK_RightArrow,controlKey|optionKey|shiftKey,"⌃⌥⇧→"),
-    Shortcut(.smaller,"Уменьшить",kVK_LeftArrow,controlKey|optionKey|shiftKey,"⌃⌥⇧←"),
-    Shortcut(.undo,"Отменить перемещение",kVK_ANSI_Z,optionKey|cmdKey,"⌥⌘Z"),
-    Shortcut(.redo,"Повторить перемещение",kVK_ANSI_Z,optionKey|shiftKey|cmdKey,"⌥⇧⌘Z")
+    Shortcut(.nextDisplay,localized("Next Display", "Следующий экран"),kVK_UpArrow,controlKey|optionKey|cmdKey,"⌃⌥⌘↑"),
+    Shortcut(.previousDisplay,localized("Previous Display", "Предыдущий экран"),kVK_DownArrow,controlKey|optionKey|cmdKey,"⌃⌥⌘↓"),
+    Shortcut(.left,localized("Left Half", "Левая половина"),kVK_LeftArrow,optionKey|cmdKey,"⌥⌘←"),
+    Shortcut(.right,localized("Right Half", "Правая половина"),kVK_RightArrow,optionKey|cmdKey,"⌥⌘→"),
+    Shortcut(.top,localized("Top Half", "Верхняя половина"),kVK_UpArrow,optionKey|cmdKey,"⌥⌘↑"),
+    Shortcut(.bottom,localized("Bottom Half", "Нижняя половина"),kVK_DownArrow,optionKey|cmdKey,"⌥⌘↓"),
+    Shortcut(.upperLeft,localized("Top Left Corner", "Верхний левый угол"),kVK_LeftArrow,controlKey|cmdKey,"⌃⌘←"),
+    Shortcut(.upperRight,localized("Top Right Corner", "Верхний правый угол"),kVK_RightArrow,controlKey|cmdKey,"⌃⌘→"),
+    Shortcut(.lowerLeft,localized("Bottom Left Corner", "Нижний левый угол"),kVK_LeftArrow,controlKey|shiftKey|cmdKey,"⌃⇧⌘←"),
+    Shortcut(.lowerRight,localized("Bottom Right Corner", "Нижний правый угол"),kVK_RightArrow,controlKey|shiftKey|cmdKey,"⌃⇧⌘→"),
+    Shortcut(.center,localized("Center", "По центру"),kVK_ANSI_C,optionKey|cmdKey,"⌥⌘C"),
+    Shortcut(.fill,localized("Fill Work Area", "На всю рабочую область"),kVK_ANSI_F,optionKey|cmdKey,"⌥⌘F"),
+    Shortcut(.nextThird,localized("Next Third", "Следующая треть"),kVK_RightArrow,controlKey|optionKey,"⌃⌥→"),
+    Shortcut(.previousThird,localized("Previous Third", "Предыдущая треть"),kVK_LeftArrow,controlKey|optionKey,"⌃⌥←"),
+    Shortcut(.larger,localized("Make Larger", "Увеличить"),kVK_RightArrow,controlKey|optionKey|shiftKey,"⌃⌥⇧→"),
+    Shortcut(.smaller,localized("Make Smaller", "Уменьшить"),kVK_LeftArrow,controlKey|optionKey|shiftKey,"⌃⌥⇧←"),
+    Shortcut(.undo,localized("Undo Move", "Отменить перемещение"),kVK_ANSI_Z,optionKey|cmdKey,"⌥⌘Z"),
+    Shortcut(.redo,localized("Redo Move", "Повторить перемещение"),kVK_ANSI_Z,optionKey|shiftKey|cmdKey,"⌥⇧⌘Z")
 ]
 
 private let signature: OSType = 0x4F4B4E41 // OKNA
