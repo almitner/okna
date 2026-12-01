@@ -1,0 +1,5 @@
+.DS_Store
+/Okna.app/
+/Okna-*-arm64.zip
+.okna-build.*/
+.okna-release.*/

@@ -1,0 +1,15 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.175,0.185,0.215,1.000"
+  },
+  "groups": [
+    {
+      "name": "Windows",
+      "layers": [
+        { "name": "Front window", "image-name": "Front.svg" },
+        { "name": "Rear window", "image-name": "Rear.svg" }
+      ]
+    }
+  ],
+  "supported-platforms": { "squares": ["macOS"] }
+}
