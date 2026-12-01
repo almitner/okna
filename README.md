@@ -1,6 +1,6 @@
-# Okna
+# <img src="docs/okna.png" width="40" height="40" alt=""> Okna
 
-**[Download for Mac / Скачать для Mac (.dmg)](https://github.com/almitner/okna/releases/download/v1.0.1/Okna-1.0.1-arm64.dmg)**
+**[Download for Mac / Скачать для Mac (.dmg)](https://github.com/almitner/okna/releases/download/v1.0.2/Okna-1.0.2-arm64.dmg)**
 
 Okna is a lightweight, open-source window manager for Apple silicon Macs running macOS 13 or later. Snap a window to a half, third, or corner of your screen. Send it from your Mac’s built-in display to an external monitor with a single shortcut. It’s so convenient!
 
