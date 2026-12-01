@@ -6,19 +6,12 @@ Okna is a lightweight, open-source window manager for Apple silicon Macs running
 
 ## Installation
 
-Open the DMG, drag **Okna.app** to **Applications**, and open it. When prompted, grant Accessibility access so Okna can move and resize windows.
+Open the downloaded DMG file, drag **Okna.app** to **Applications**, and open it. When prompted, grant Accessibility access so Okna can move and resize windows.
 
 <details>
 <summary>If Okna asks for access again after an update</summary>
 
 Choose **Allow Window Management…** from the Okna menu. In the list that opens, select the old `Okna.app` entry and click **−**. Then click **+**, choose `Okna.app` from **Applications**, and turn on its switch.
-
-</details>
-
-<details>
-<summary>Build from source</summary>
-
-Install a version of Xcode that supports Icon Composer, open Xcode, and complete the initial setup. In Terminal, run `./Source/build.sh` from the project root. The script creates `Okna.app` in that folder.
 
 </details>
 
@@ -28,19 +21,12 @@ Install a version of Xcode that supports Icon Composer, open Xcode, and complete
 
 ## Установка
 
-Откройте DMG, перетащите **Okna.app** в **«Программы»** и запустите приложение. По запросу macOS разрешите приложению управлять окнами.
+Откройте скачанный DMG-файл, перетащите **Okna.app** в **«Программы»** и запустите приложение. По запросу macOS разрешите приложению управлять окнами.
 
 <details>
 <summary>Если после обновления «Окна» снова просит доступ</summary>
 
 Нажмите в меню «Разрешить управление окнами…». В открывшемся списке выберите старую запись `Okna.app` и нажмите **−**. Затем нажмите **+**, выберите `Okna.app` из папки «Программы» и включите переключатель.
-
-</details>
-
-<details>
-<summary>Сборка из исходников</summary>
-
-Установите Xcode с поддержкой Icon Composer, откройте его и завершите первичную настройку. В Терминале из корня проекта выполните `./Source/build.sh`. В этой же папке появится `Okna.app`.
 
 </details>
 
