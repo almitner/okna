@@ -1,4 +1,4 @@
-# <picture><img align="absmiddle" src="docs/okna.png" width="40" height="40" alt=""></picture> Okna
+# <picture><img align="absmiddle" src="docs/okna-heading.png" width="48" height="54" alt=""></picture> Okna
 
 **[Download for Mac / Скачать для Mac (.dmg)](https://github.com/almitner/okna/releases/download/v1.0.2/Okna-1.0.2-arm64.dmg)**
 
