@@ -2,13 +2,13 @@
 
 **[Download for Mac / Скачать для Mac (.dmg)](https://github.com/almitner/okna/releases/download/v1.0.1/Okna-1.0.1-arm64.dmg)**
 
-Okna is a lightweight, open-source window manager for Apple silicon Macs running macOS 13 or later. Snap a window to a half, third, or corner of your screen. Send it from your Mac’s built-in display to an external monitor with a single shortcut.
+Okna is a lightweight, open-source window manager for Apple silicon Macs running macOS 13 or later. Snap a window to a half, third, or corner of your screen. Send it from your Mac’s built-in display to an external monitor with a single shortcut. It’s so convenient!
 
 Open the DMG, drag **Okna.app** to **Applications**, and launch it from there. When prompted, grant Accessibility access so Okna can move and resize windows.
 
 ---
 
-«Окна» — лёгкая утилита с открытым исходным кодом для Mac с Apple Silicon и macOS 13 или новее. Одним сочетанием клавиш разместите окно на половине или трети экрана, поставьте его в угол или перенесите со встроенного дисплея Mac на внешний монитор и обратно.
+«Окна» — лёгкая утилита с открытым исходным кодом для Mac с Apple Silicon и macOS 13 или новее. Одним сочетанием клавиш разместите окно на половине или трети экрана, поставьте его в угол или перенесите со встроенного дисплея Mac на внешний монитор и обратно. Это очень удобно!
 
 ## Установка
 
