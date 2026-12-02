@@ -6,7 +6,14 @@ Move a window from your Mac’s built-in display to an external display or proje
 
 Okna is a lightweight, open-source window manager for Apple silicon Macs running macOS 13 or later.
 
-[View the menu and keyboard shortcuts](docs/menu-en.png)
+<p><img src="docs/menu-en-preview.png" width="281" alt="Okna menu: displays, halves, and corners"></p>
+
+<details>
+<summary>Show full menu</summary>
+
+<img src="docs/menu-en.png" width="281" alt="Full Okna menu and keyboard shortcuts">
+
+</details>
 
 ## Installation
 
@@ -27,7 +34,14 @@ Choose **Allow Window Management…** from the Okna menu. In the list that opens
 
 «Окна» — лёгкая утилита с открытым исходным кодом для Mac с Apple Silicon и macOS 13 или новее.
 
-[Посмотреть меню и сочетания клавиш](docs/menu-en.png)
+<p><img src="docs/menu-en-preview.png" width="281" alt="Меню Okna: перенос между дисплеями, половины экрана и углы"></p>
+
+<details>
+<summary>Показать меню целиком</summary>
+
+<img src="docs/menu-en.png" width="281" alt="Полное меню Okna с сочетаниями клавиш">
+
+</details>
 
 ## Установка
 
