@@ -2,11 +2,12 @@ import AppKit
 import ApplicationServices
 import OSLog
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let controller = WindowController()
     private let hotKeys = HotKeys()
     private var hotKeyAccess = HotKeyAccess()
     private var accessTimer: Timer?
+    private var appearanceObservation: NSKeyValueObservation?
     private let menu = NSMenu()
     private var status: NSStatusItem!
     private var lastCommandTarget: MenuTarget?
@@ -19,9 +20,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let image { status.button?.image = image } else { status.button?.title = "▣" }
         status.button?.toolTip = localized("Okna", "Окна")
         menu.autoenablesItems = false
-        status.button?.target = self
-        status.button?.action = #selector(openMenu(_:))
-        status.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
+        appearanceObservation = NSApp.observe(\.effectiveAppearance, options: [.initial, .new]) { [weak self] app, _ in
+            self?.menu.appearance = app.effectiveAppearance
+        }
+        menu.delegate = self
+        status.menu = menu
         hotKeys.run = { [weak self] cmd in
             self?.perform(cmd, on: Window.focused(in: NSWorkspace.shared.frontmostApplication))
         }
@@ -56,7 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return trusted
     }
 
-    @objc private func openMenu(_ button: NSStatusBarButton) {
+    func menuNeedsUpdate(_ menu: NSMenu) {
         let app = NSWorkspace.shared.frontmostApplication
         let trusted = syncAccess()
         let focused = trusted ? Window.focused(in: app) : nil
@@ -67,8 +70,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         log.info("Menu opened: trusted=\(trusted), hasWindow=\(window != nil)")
         populateMenu(trusted: trusted, menuWindow: window, menuAppName: app?.localizedName)
-        let edge = button.isFlipped ? button.bounds.maxY : button.bounds.minY
-        menu.popUp(positioning: nil, at: NSPoint(x: button.bounds.minX, y: edge), in: button)
     }
 
     private func perform(_ cmd: Command, on window: Window?) {
