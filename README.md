@@ -1,6 +1,6 @@
 # <picture><img align="absmiddle" src="docs/okna-heading.png" width="48" height="54" alt=""></picture> Okna
 
-**[Download for Mac (.dmg)](https://github.com/almitner/okna/releases/download/v1.0.2/Okna-1.0.2-arm64.dmg)**
+**[Download for Mac (.dmg)](https://github.com/almitner/okna/releases/download/v1.0.3/Okna-1.0.3-arm64.dmg)**
 
 Move a window from your Mac’s built-in display to an external display or projector and back with a single keyboard shortcut. It’s really convenient and fast! You can also snap windows to halves, thirds, or corners.
 
@@ -28,7 +28,7 @@ Choose **Allow Window Management…** from the Okna menu. In the list that opens
 
 ---
 
-**[Скачать для Mac](https://github.com/almitner/okna/releases/download/v1.0.2/Okna-1.0.2-arm64.dmg)**
+**[Скачать для Mac](https://github.com/almitner/okna/releases/download/v1.0.3/Okna-1.0.3-arm64.dmg)**
 
 Одним сочетанием клавиш переносите окно со встроенного дисплея Mac на внешний дисплей или проектор и обратно. Это реально удобно и быстро! А ещё окна можно размещать на половине или трети экрана и по углам.
 
