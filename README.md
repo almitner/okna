@@ -6,6 +6,8 @@ Move a window from your Mac’s built-in display to an external display or proje
 
 Okna is a lightweight, open-source window manager for Apple silicon Macs running macOS 13 or later.
 
+[View the menu and keyboard shortcuts](docs/menu-en.png)
+
 ## Installation
 
 Open the downloaded DMG file, drag **Okna.app** to **Applications**, and open it. When prompted, grant Accessibility access so Okna can move and resize windows.
@@ -24,6 +26,8 @@ Choose **Allow Window Management…** from the Okna menu. In the list that opens
 Одним сочетанием клавиш переносите окно со встроенного дисплея Mac на внешний дисплей или проектор и обратно. Это реально удобно и быстро! А ещё окна можно размещать на половине или трети экрана и по углам.
 
 «Окна» — лёгкая утилита с открытым исходным кодом для Mac с Apple Silicon и macOS 13 или новее.
+
+[Посмотреть меню и сочетания клавиш](docs/menu-en.png)
 
 ## Установка
 
